@@ -21,3 +21,9 @@ export const requestCapturePermission = () => {
         OverlayModule.requestCapturePermission();
     }
 };
+export const isActive = async (): Promise<boolean> => {
+    if (Platform.OS === 'android') {
+        return await OverlayModule.isActive();
+    }
+    return false;
+};

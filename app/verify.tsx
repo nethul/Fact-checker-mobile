@@ -1,13 +1,13 @@
 import { Image } from 'expo-image';
 import { useLocalSearchParams } from 'expo-router';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Markdown from 'react-native-markdown-display';
-import { verifyFact } from '../services/GeminiService';
+import { FactCheckResult, verifyFact } from '../services/GeminiService';
 
 export default function VerifyScreen() {
     const { filePath } = useLocalSearchParams();
-    const [result, setResult] = useState<string | null>(null);
+    const [result, setResult] = useState<FactCheckResult | null>(null);
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
@@ -41,7 +41,7 @@ export default function VerifyScreen() {
             {result && (
                 <View style={styles.resultContainer}>
                     <Text style={styles.resultTitle}>Result:</Text>
-                    <Markdown style={markdownStyles}>{result}</Markdown>
+                    <Markdown style={markdownStyles}>{result.text}</Markdown>
                 </View>
             )}
 
